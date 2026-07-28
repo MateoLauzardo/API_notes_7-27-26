@@ -1,0 +1,24 @@
+#SECTION - API / Application Programming Interface:
+
+* user sends request to api, contains formated data
+* api is going too proccess this request and return a response. That respons contains data from API
+
+
+
+------------------------------------------------------------------------
+
+#NOTE - METHODS (CRUD)
+- So when creating an API route, you can accept multiple methods. The route is the URL, the methods are verbs:
+
+@app.route('/users', methods=['GET', 'POST'])
+def users():
+    if request.method == 'POST':
+        # create a user
+    else:
+        # return the list of users
+
+^^^
+as you can see we have get and post, we make logic with IF statements.
+
+
+----------------------------------------------------------------------
