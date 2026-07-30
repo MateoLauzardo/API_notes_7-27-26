@@ -1,0 +1,75 @@
+https://www.youtube.com/watch?v=XvFmUE-36Kc&t=210s -> 27:59
+
+
+#NOTE - API HTTP URL
+* GET, READ, UPDATE, DELETE (these are all HTTP methods).
+
+
+Endpoint -> is a combination of your metho + PATH
+- what is a path?
+Path -> a URL that describes what resource you are trying to interact with. 
+
+
+#SECTION - PATH / URL Strucutre:
+"the backend base url" / "api" / "version" / "resource" / "id" -> https://api.example.com / api / v1 / opportunities / 1234
+
+/api/v1/opportunities                    → list all
+/api/v1/opportunities/1234               → one
+/api/v1/opportunities/1234/bids          → children of that one
+/api/v1/opportunities/1234/bids/56       → one specific child
+/api/v1/opportunities?status=open        → filtered list
+
+GET - /posts / {id} / comments (to get a certain post all its comments)
+POST - /posts / {id} / comments (add a coment to a post)
+GET - /comments / {id} (get a specific comment)
+PUT - /comments / {id} (replace or update comment) 
+
+
+#SECTION - These are made during the api endpoint process: 
+app = FastAPI()
+
+@app.get("/api/v1/opportunities")
+def list_opportunities(status: str = None, limit: int = 50):
+    ...
+
+@app.get("/api/v1/opportunities/{opp_id}")
+def get_opportunity(opp_id: str):
+    ...
+
+@app.get("/api/v1/opportunities/{opp_id}/bids")
+def list_bids(opp_id: str):
+    ...
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+# NOTE: Types of APIs:
+* REST -> "representital state transfer" We use HTTP request / JSON."create, retrieve, update, delete" (most common)
+* SOAP -> alternative to REST, used in old legacy system. 
+* GraphQL -> GraphQL is a single API endpoint where the client sends a query specifying exactly which fields it wants. So no oversharing information, get exactly what you want 
+* WebSocket -> Allows you to send data to front end WITHOUT an reqest (unlike REST). Common for real time application. So backened can send data to front end w out request and front end can do the same thing.  
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+# NOTE: JSON
+JSON - Javascript, object, notation / A series of {} where inside you have attributes with values. 
+
+{"name" : "caleb",
+  "age" : 30     
+}
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+# NOTE: Strucutre of API
+* method - GET, POST (http methods)
+* resource - the thing you're asking about
+- work w JSON to communicate back and fourth 
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+questions: 
+* API HTTP urls, how they work in short simple terms ?

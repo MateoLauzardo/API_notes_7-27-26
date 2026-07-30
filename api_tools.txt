@@ -1,0 +1,78 @@
+##NOTE API TOOLS:
+
+
+
+VIDEOS:
+https://www.youtube.com/watch?v=hltLrjabkiY
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Swagger:
+* This is documentation ur API generates itself. the actual job is telling people what endpoints exist and what shape the data is.
+
+
+PostMan: 
+* A tool you install to poke at any API. You type in the url, headers, body yourself. For real testing you'd still use Postman (or pytest, or curl).
+* Monitors: ping your API on a schedule and alert you if it breaks
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+#NOTE Tools to keep track of API calls:
+* Azure API Management (APIM) — the gate at the property line. Counts calls, validates subscription keys, rate-limits, then forwards. Configured in the portal, no code in your app.
+* Azure Application Insights (part of Azure Monitor) — the building's sensors. You install azure-monitor-opentelemetry in your FastAPI app, point it at a connection string, and it auto-captures request counts, latency, exceptions, and dependency calls. Graphs show up in the Azure portal.
+* FastAPI middleware — your own notebook. @app.middleware("http") or Starlette's BaseHTTPMiddleware. You write what gets recorded: user UPN, agent name, tool called, tool result, output. Lands wherever you want — a Dataverse log table, Log Analytics, or a Postgres table.
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+#REVIEW -  API Performances: 
+* caching - it's storing a copy of a response so the next identical request skips your backend entirely. Where it's stored is an implementation detail.
+* rate limiting - when you control how many times the API can be called
+* load balancing - It takes incoming user requests and spreads them across multiple backend servers so that no single computer gets overwhelmed  (Each one is a running copy of your code, sitting there waiting for requests. So not one server is getting api spammed) 
+* pagination - returning results in chunks (?page=2&limit=50) so you don't dump 10,000 rows at once
+* indexing - a database structure that makes lookups fast instead of scanning every row. Purely a DB thing.
+* scaling - horrizontal(more DBS) or vertical scaling (Stronger DB)
+* performance testing - firing lots of fake traffic at your API to see where it breaks. Separate tools: k6, Locust, JMeter, Azure Load Testing.
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+#REVIEW API Gateway (SUPER USEFUL): 
+A gateway is basically a door. This door look at every request, each request HAS to go through the dorr before reaching actual code. It checks the key, count 
+the call, and blocks anyone hitting it too fast. If everything checks out forwards the rest. 
+
+CONTROLLS ALL OF THIS: 
+- Rate limiting
+- Authentication (keys, tokens, JWT)
+- Routing to the right backend
+- Logging and metrics
+- Caching
+- Request/response rewriting
+- IP filtering
+
+
+API GATEWAYS YOU CAN USE:
+- AWS API Gateway
+- Kong
+- Azure API Service 
+- Apigee
+- Nginx 
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+#NOTE - API frameworks 
+* Flask 
+* Node.js 
+* django 
+* springboot 
+* fastAPI 
