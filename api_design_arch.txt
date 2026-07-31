@@ -1,6 +1,19 @@
 https://www.youtube.com/watch?v=XvFmUE-36Kc&t=210s -> 27:59
 
 
+
+
+
+# NOTE: Strucutre of API
+* method - GET, POST (http methods)
+* resource - the thing you're asking about
+- work w JSON to communicate back and fourth 
+
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 #NOTE - API HTTP URL
 * GET, READ, UPDATE, DELETE (these are all HTTP methods).
 
@@ -60,16 +73,52 @@ JSON - Javascript, object, notation / A series of {} where inside you have attri
   "age" : 30     
 }
 
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-
-# NOTE: Strucutre of API
-* method - GET, POST (http methods)
-* resource - the thing you're asking about
-- work w JSON to communicate back and fourth 
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+# NOTE: combing HTTP methods when creating API endpoint 
+* Types of ways of setting up an API. You can either set it up normally where CRUD has 4 functions. OR you can set it up to only have one! 
+
+* the normal way is usually 4 BUT to make things more sleek and organize there is a way to combine all 4 functions into one like this:
+
+#SECTION - example: 
+
+from flask import Blueprint, request, jsonify
+
+bp = Blueprint("users", __name__, url_prefix="/users")
+
+
+@bp.route("/", methods=["POST"])
+@bp.route("/<int:user_id>", methods=["GET", "PUT", "DELETE"])
+def users(user_id=None):
+    if request.method == "GET":
+        user = db.users.find(user_id)
+        if user is None:
+            return jsonify(error="Not found"), 404
+        return jsonify(user)
+
+    if request.method == "POST":
+        user = db.users.create(request.get_json())
+        return jsonify(user), 201
+
+    if request.method == "PUT":
+        user = db.users.update(user_id, request.get_json())
+        return jsonify(user)
+
+    if request.method == "DELETE":
+        db.users.remove(user_id)
+        return "", 204
+
+    return jsonify(error=f"Method {request.method} not allowed"), 405
+
+
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 
 questions: 
 * API HTTP urls, how they work in short simple terms ?

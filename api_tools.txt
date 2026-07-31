@@ -32,7 +32,7 @@ PostMan:
 
 
 #REVIEW -  API Performances: 
-* caching - it's storing a copy of a response so the next identical request skips your backend entirely. Where it's stored is an implementation detail.
+* caching - it's storing a copy of a response so the next identical request skips your backend entirely. Where it's stored is an implementation detail. -> so if its a public resource which non user based can be public caching but if its something specific to the user than user based caching. 
 * rate limiting - when you control how many times the API can be called
 * load balancing - It takes incoming user requests and spreads them across multiple backend servers so that no single computer gets overwhelmed  (Each one is a running copy of your code, sitting there waiting for requests. So not one server is getting api spammed) 
 * pagination - returning results in chunks (?page=2&limit=50) so you don't dump 10,000 rows at once

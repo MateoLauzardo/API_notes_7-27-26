@@ -1,0 +1,8 @@
+#NOTE - When creating APIs you can send back status code to help identify whats going on (there are hundreds of them)
+
+Stauts Codes:
+200s - working
+300s - redirects
+400s - client erros
+500s - server errors
+
